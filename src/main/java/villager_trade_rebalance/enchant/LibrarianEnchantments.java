@@ -6,7 +6,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Default librarian book pool and vanilla max levels. Fortune is blocked (Looting parallel).
+ * Default librarian book pool and vanilla max levels.
+ * Core books from elite mob kills and structure chests are blocked.
+ * Fortune is blocked (Looting parallel).
  */
 public final class LibrarianEnchantments {
 
@@ -26,6 +28,10 @@ public final class LibrarianEnchantments {
 	public static final String LUCK_OF_THE_SEA = "minecraft:luck_of_the_sea";
 	public static final String LURE = "minecraft:lure";
 	public static final String FEATHER_FALLING = "minecraft:feather_falling";
+	public static final String FIRE_PROTECTION = "minecraft:fire_protection";
+	public static final String BLAST_PROTECTION = "minecraft:blast_protection";
+	public static final String PROJECTILE_PROTECTION = "minecraft:projectile_protection";
+	public static final String THORNS = "minecraft:thorns";
 	public static final String RESPIRATION = "minecraft:respiration";
 	public static final String DEPTH_STRIDER = "minecraft:depth_strider";
 	public static final String SWIFT_SNEAK = "minecraft:swift_sneak";
@@ -43,10 +49,28 @@ public final class LibrarianEnchantments {
 		return ids;
 	}
 
-	public static Set<String> defaultAllowlist() {
+	/**
+	 * Level I books players already get from elite mob core rolls or structure primary pools.
+	 * Themed mob signatures stay on librarians.
+	 */
+	public static Set<String> coreLootBooks() {
 		Set<String> ids = new LinkedHashSet<>();
 		ids.add(EFFICIENCY);
 		ids.add(UNBREAKING);
+		ids.add(PROTECTION);
+		ids.add(SHARPNESS);
+		ids.add(POWER);
+		ids.add(MENDING);
+		ids.add(FIRE_PROTECTION);
+		ids.add(BLAST_PROTECTION);
+		ids.add(PROJECTILE_PROTECTION);
+		ids.add(FEATHER_FALLING);
+		ids.add(THORNS);
+		return ids;
+	}
+
+	public static Set<String> defaultAllowlist() {
+		Set<String> ids = new LinkedHashSet<>();
 		ids.add(SILK_TOUCH);
 		ids.add("minecraft:smite");
 		ids.add("minecraft:bane_of_arthropods");
@@ -65,11 +89,6 @@ public final class LibrarianEnchantments {
 		ids.add("minecraft:density");
 		ids.add("minecraft:breach");
 		ids.add("minecraft:lunge");
-		ids.add("minecraft:fire_protection");
-		ids.add("minecraft:blast_protection");
-		ids.add("minecraft:projectile_protection");
-		ids.add(FEATHER_FALLING);
-		ids.add("minecraft:thorns");
 		ids.add("minecraft:aqua_affinity");
 		ids.add("minecraft:frost_walker");
 		return ids;
@@ -90,6 +109,7 @@ public final class LibrarianEnchantments {
 		ids.add(LUCK_OF_THE_SEA);
 		ids.add(LURE);
 		ids.addAll(structureLootExclusive());
+		ids.addAll(coreLootBooks());
 		return ids;
 	}
 

@@ -1,7 +1,5 @@
 package villager_trade_rebalance.mixin;
 
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MerchantContainer;
 import net.minecraft.world.inventory.MerchantResultSlot;
@@ -14,13 +12,15 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import villager_trade_rebalance.VillagerTradeRebalance;
-import villager_trade_rebalance.cartographer.TreasureMapLocator;
+import villager_trade_rebalance.cartographer.CartographerPurchase;
 import villager_trade_rebalance.map.LocateDecision;
 
+import java.util.Optional;
+
 /**
- * Stamps a located treasure map onto the delivered clone before payment is taken.
- * Never writes {@code map_id} onto the stored offer template.
+ * Stamps a located map onto a normal click before payment is taken.
+ * Shift-click is stamped earlier, in {@link MerchantMenuMixin}, because this method then
+ * receives the empty remainder after the map has already moved.
  */
 @Mixin(MerchantResultSlot.class)
 public abstract class MerchantResultSlotMixin {
@@ -35,23 +35,14 @@ public abstract class MerchantResultSlotMixin {
 
 	@Inject(method = "onTake", at = @At("HEAD"), cancellable = true)
 	private void villager_trade_rebalance$stampTreasureMap(Player player, ItemStack delivered, CallbackInfo ci) {
-		if (player == null || player.level().isClientSide() || !(player.level() instanceof ServerLevel level)) {
-			return;
-		}
-		if (VillagerTradeRebalance.CONFIG == null
-				|| !VillagerTradeRebalance.CONFIG.enabled()
-				|| !VillagerTradeRebalance.CONFIG.cartographerMaps().enabled()) {
-			return;
-		}
-		if (!(merchant instanceof Villager villager)) {
+		// Shift-click empties this stack while moving a copy into the inventory. Charging still
+		// has to run; locking here is what exhausted the lane without taking payment.
+		if (delivered == null || delivered.isEmpty()) {
 			return;
 		}
 		MerchantOffer stored = slots.getActiveOffer();
-		if (stored == null || TreasureMapLocator.laneOf(stored).isEmpty()) {
-			return;
-		}
-		LocateDecision decision = TreasureMapLocator.stampDelivered(level, villager, stored, delivered);
-		if (decision != LocateDecision.ABORT_AND_LOCK) {
+		Optional<LocateDecision> decision = CartographerPurchase.stampLane(player, merchant, stored, delivered);
+		if (decision.isEmpty() || decision.get() != LocateDecision.ABORT_AND_LOCK) {
 			return;
 		}
 		delivered.setCount(0);

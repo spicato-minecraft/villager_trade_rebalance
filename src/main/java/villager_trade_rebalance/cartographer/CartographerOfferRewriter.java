@@ -2,10 +2,8 @@ package villager_trade_rebalance.cartographer;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -13,7 +11,6 @@ import villager_trade_rebalance.config.CartographerMapsConfig;
 import villager_trade_rebalance.map.CartographerMapPolicy;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
@@ -43,6 +40,7 @@ public final class CartographerOfferRewriter {
 			if (lane.isPresent()) {
 				int value = lane.getAsInt();
 				if (unlocked.contains(value) && seenLanes.add(value) && !offer.getResult().has(DataComponents.MAP_ID)) {
+					TreasureMapLocator.writeLocatedDisplay(offer.getResult(), value);
 					rewritten.add(offer);
 				}
 				continue;
@@ -62,9 +60,8 @@ public final class CartographerOfferRewriter {
 
 	public static MerchantOffer createUndecided(int lane, CartographerMapsConfig config) {
 		ItemStack result = new ItemStack(Items.FILLED_MAP);
-		result.set(DataComponents.CUSTOM_NAME, Component.literal("Treasure Map"));
-		result.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("Tier " + lane))));
 		TreasureMapLocator.writeLane(result, lane);
+		TreasureMapLocator.writeLocatedDisplay(result, lane);
 		return new MerchantOffer(
 				new ItemCost(Items.EMERALD, emeraldsFor(lane, config)),
 				Optional.of(new ItemCost(Items.COMPASS, 1)),

@@ -101,6 +101,10 @@ public final class ModConfig {
 			blocked.add(enchant);
 			allow.remove(enchant);
 		}
+		for (String enchant : LibrarianEnchantments.coreLootBooks()) {
+			blocked.add(enchant);
+			allow.remove(enchant);
+		}
 		Map<String, Integer> maxLevels = new LinkedHashMap<>(defaults.maxLevels());
 		if (obj.has("max_levels") && obj.get("max_levels").isJsonObject()) {
 			for (var entry : obj.getAsJsonObject("max_levels").entrySet()) {

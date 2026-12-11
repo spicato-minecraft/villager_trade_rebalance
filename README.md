@@ -30,7 +30,7 @@ Open http://127.0.0.1:8080/ — edits auto-save to `calculator/calibration.json`
 
 ## Librarian books (v1)
 
-New librarians roll one allowlisted enchant at Level I. Each career level-up offers the next level of **that same enchant**. When the enchant is maxed, later levels skip the book slot. Fortune, Looting, Mending, Sharpness, Protection, Power, Infinity, curses, Wind Burst, fishing books, and **structure-loot exclusives** (Respiration, Depth Strider, Swift Sneak, Soul Speed) are blocked. Feather Falling is available from librarians.
+New librarians roll one allowlisted enchant at Level I. Each career level-up offers the next level of **that same enchant**. When the enchant is maxed, later levels skip the book slot. Core books from elite mob kills and structure chests are blocked: Efficiency, Unbreaking, Protection, Sharpness, Power, Mending, Fire Protection, Blast Protection, Projectile Protection, Feather Falling, and Thorns. Fortune, Looting, Infinity, curses, Wind Burst, fishing books, and **structure-loot exclusives** (Respiration, Depth Strider, Swift Sneak, Soul Speed) are blocked too. Librarians still sell Silk Touch, Aqua Affinity, Frost Walker, and themed combat books such as Smite and Knockback.
 
 Base book cost is 48–64 emeralds. Hero of the Village and demand discounts still apply. Villagers that already had trades when the mod is first loaded are grandfathered onto the vanilla pool.
 
@@ -40,7 +40,7 @@ Biome-specific librarian tables are not used in this version.
 
 Cartographers sell **undecided treasure maps** instead of a fixed destination. Three lanes: **Apprentice T1**, **Journeyman T2**, **Master T3**. Expert has no new lane; search radii stay on the Journeyman offer.
 
-The stored offer keeps `custom_data` `vtr_map_lane` and **no** `map_id`. The destination is chosen **on purchase** with vanilla locate. Twelve uses means twelve new locates. After locate, the delivered map's lore shows **Tier N** and the world map id (`#12`) so same-tier copies can be told apart.
+The stored offer keeps `custom_data` `vtr_map_lane` and **no** `map_id`. The item keeps the vanilla filled-map name. The destination is chosen **on purchase** with vanilla locate. Twelve uses means twelve new locates. Lore stays **Tier N** on the offer, and after locate also shows the world map id (`#12`) so same-tier copies can be told apart.
 
 Newest-lane radius is **b** (config default `100`, vanilla `search_radius` units). The previous lane uses **2b**; the next-older lane uses **4b**.
 

@@ -10,6 +10,7 @@ public class ServerMixinApplySweepGameTest {
 	public void loadsCommonMixinTargets(GameTestHelper context) {
 		load("net.minecraft.world.entity.npc.villager.Villager");
 		load("net.minecraft.world.inventory.MerchantResultSlot");
+		load("net.minecraft.world.inventory.MerchantMenu");
 		context.succeed();
 	}
 

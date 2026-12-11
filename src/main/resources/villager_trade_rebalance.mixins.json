@@ -6,7 +6,8 @@
 		"VillagerLibrarianDataMixin",
 		"VillagerTradeRulesMixin",
 		"VillagerAccessorMixin",
-		"MerchantResultSlotMixin"
+		"MerchantResultSlotMixin",
+		"MerchantMenuMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

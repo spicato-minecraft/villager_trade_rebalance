@@ -43,7 +43,9 @@ class CartographerOfferRewriterTest {
 				.orElseThrow();
 		assertEquals(1, TreasureMapLocator.laneOf(lane).orElseThrow());
 		assertFalse(lane.getResult().has(DataComponents.MAP_ID));
+		assertFalse(lane.getResult().has(DataComponents.CUSTOM_NAME));
 		assertTrue(lane.getResult().is(Items.FILLED_MAP));
+		assertEquals("Tier 1", lane.getResult().get(DataComponents.LORE).lines().getFirst().getString());
 		assertEquals(config.tier1Emeralds(), lane.getItemCostA().count());
 		assertTrue(lane.getItemCostB().isPresent());
 		assertTrue(lane.getItemCostB().get().itemStack().is(Items.COMPASS));
@@ -56,6 +58,7 @@ class CartographerOfferRewriterTest {
 	void keepsExistingLaneMarkerAndDoesNotDuplicate() {
 		CartographerMapsConfig config = CartographerMapsConfig.defaults();
 		MerchantOffer existing = CartographerOfferRewriter.createUndecided(1, config);
+		existing.getResult().set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Treasure Map"));
 		MerchantOffers input = new MerchantOffers();
 		input.add(existing);
 		input.add(vanillaVillageMap());
@@ -64,6 +67,8 @@ class CartographerOfferRewriterTest {
 
 		assertEquals(1, rewritten.stream().filter(offer -> TreasureMapLocator.laneOf(offer).isPresent()).count());
 		assertTrue(rewritten.contains(existing));
+		assertFalse(existing.getResult().has(DataComponents.CUSTOM_NAME));
+		assertEquals("Tier 1", existing.getResult().get(DataComponents.LORE).lines().getFirst().getString());
 	}
 
 	@Test
@@ -106,7 +111,9 @@ class CartographerOfferRewriterTest {
 	void locatedDisplayKeepsTierAndAddsMapId() {
 		ItemStack delivered = new ItemStack(Items.FILLED_MAP);
 		delivered.set(DataComponents.MAP_ID, new MapId(42));
+		delivered.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Treasure Map"));
 		TreasureMapLocator.writeLocatedDisplay(delivered, 2);
+		assertFalse(delivered.has(DataComponents.CUSTOM_NAME));
 		var lore = delivered.get(DataComponents.LORE);
 		assertTrue(lore != null);
 		java.util.List<String> lines = lore.lines().stream().map(net.minecraft.network.chat.Component::getString).toList();

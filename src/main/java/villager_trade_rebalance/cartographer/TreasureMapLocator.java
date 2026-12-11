@@ -160,8 +160,8 @@ public final class TreasureMapLocator {
 	}
 
 	/**
-	 * Shop templates stay {@code Tier N} only. After locate, the delivered clone also shows
-	 * the vanilla world {@code map_id} so same-tier purchases can be told apart.
+	 * Clears a forced item title and keeps lore at {@code Tier N}. After locate, the delivered
+	 * clone also shows the vanilla world {@code map_id} so same-tier purchases can be told apart.
 	 */
 	public static void writeLocatedDisplay(ItemStack stack, int lane) {
 		if (stack == null || stack.isEmpty()) {
@@ -173,6 +173,7 @@ public final class TreasureMapLocator {
 		if (mapId != null) {
 			lines.add(loreLine("#" + mapId.id()));
 		}
+		stack.remove(DataComponents.CUSTOM_NAME);
 		stack.set(DataComponents.LORE, new ItemLore(lines));
 	}
 

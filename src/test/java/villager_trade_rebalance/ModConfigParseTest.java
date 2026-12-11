@@ -20,13 +20,15 @@ class ModConfigParseTest {
 				{
 				  "enabled": true,
 				  "librarian_books": {
-				    "allowlist": ["minecraft:efficiency"],
+				    "allowlist": ["minecraft:silk_touch", "minecraft:efficiency"],
 				    "blocked": ["minecraft:mending"]
 				  }
 				}
 				""");
 		assertTrue(config.librarianBooks().blocked().contains(LibrarianEnchantments.FORTUNE));
-		assertTrue(config.librarianBooks().allowlist().contains(LibrarianEnchantments.EFFICIENCY));
+		assertTrue(config.librarianBooks().allowlist().contains(LibrarianEnchantments.SILK_TOUCH));
+		assertFalse(config.librarianBooks().allowlist().contains(LibrarianEnchantments.EFFICIENCY));
+		assertTrue(config.librarianBooks().blocked().contains(LibrarianEnchantments.EFFICIENCY));
 	}
 
 	@Test
@@ -51,12 +53,14 @@ class ModConfigParseTest {
 		ModConfig config = ModConfig.parse("""
 				{
 				  "librarian_books": {
-				    "allowlist": ["minecraft:efficiency", "minecraft:respiration", "minecraft:soul_speed"],
+				    "allowlist": ["minecraft:silk_touch", "minecraft:respiration", "minecraft:soul_speed", "minecraft:feather_falling"],
 				    "blocked": []
 				  }
 				}
 				""");
-		assertTrue(config.librarianBooks().allowlist().contains(LibrarianEnchantments.EFFICIENCY));
+		assertTrue(config.librarianBooks().allowlist().contains(LibrarianEnchantments.SILK_TOUCH));
+		assertFalse(config.librarianBooks().allowlist().contains(LibrarianEnchantments.FEATHER_FALLING));
+		assertTrue(config.librarianBooks().blocked().contains(LibrarianEnchantments.FEATHER_FALLING));
 		assertFalse(config.librarianBooks().allowlist().contains(LibrarianEnchantments.RESPIRATION));
 		assertTrue(config.librarianBooks().blocked().contains(LibrarianEnchantments.RESPIRATION));
 		assertTrue(config.librarianBooks().blocked().contains(LibrarianEnchantments.SOUL_SPEED));
@@ -81,14 +85,14 @@ class ModConfigParseTest {
 				36,
 				64,
 				new LinkedHashSet<>(java.util.List.of(
-						LibrarianEnchantments.EFFICIENCY,
+						LibrarianEnchantments.SILK_TOUCH,
 						LibrarianEnchantments.FORTUNE
 				)),
 				new LinkedHashSet<>(java.util.List.of(LibrarianEnchantments.FORTUNE)),
 				java.util.Map.of()
 		);
 		var clean = dirty.sanitized();
-		assertTrue(clean.allowlist().contains(LibrarianEnchantments.EFFICIENCY));
+		assertTrue(clean.allowlist().contains(LibrarianEnchantments.SILK_TOUCH));
 		assertFalse(clean.allowlist().contains(LibrarianEnchantments.FORTUNE));
 	}
 
