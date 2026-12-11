@@ -22,16 +22,22 @@ class LibrarianBookPolicyTest {
 	}
 
 	@Test
-	void featherFallingIsAllowlisted() {
-		assertTrue(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.FEATHER_FALLING));
+	void coreMobAndStructureBooksAreBlocked() {
+		assertFalse(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.EFFICIENCY));
+		assertFalse(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.UNBREAKING));
+		assertFalse(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.FEATHER_FALLING));
+		assertFalse(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.FIRE_PROTECTION));
+		assertFalse(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.BLAST_PROTECTION));
+		assertFalse(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.PROJECTILE_PROTECTION));
+		assertFalse(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.THORNS));
 	}
 
 	@Test
-	void allowlistIncludesToolAndNicheBooks() {
-		assertTrue(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.EFFICIENCY));
+	void allowlistKeepsSilkTouchAndThemedBooks() {
 		assertTrue(LibrarianBookPolicy.isAllowed(config, LibrarianEnchantments.SILK_TOUCH));
 		assertTrue(LibrarianBookPolicy.isAllowed(config, "minecraft:smite"));
 		assertTrue(LibrarianBookPolicy.isAllowed(config, "minecraft:frost_walker"));
+		assertTrue(LibrarianBookPolicy.isAllowed(config, "minecraft:aqua_affinity"));
 	}
 
 	@Test

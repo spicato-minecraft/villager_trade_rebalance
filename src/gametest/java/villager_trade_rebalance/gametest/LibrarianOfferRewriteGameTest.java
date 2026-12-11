@@ -22,8 +22,8 @@ public class LibrarianOfferRewriteGameTest {
 
 		MerchantOffers input = new MerchantOffers();
 		input.add(VillagerTradeRebalanceGameTestHelper.bookshelfOffer());
+		input.add(VillagerTradeRebalanceGameTestHelper.bookOffer(context, Enchantments.SILK_TOUCH, 1, 12));
 		input.add(VillagerTradeRebalanceGameTestHelper.bookOffer(context, Enchantments.EFFICIENCY, 1, 12));
-		input.add(VillagerTradeRebalanceGameTestHelper.bookOffer(context, Enchantments.UNBREAKING, 1, 12));
 
 		MerchantOffers rewritten = LibrarianOfferRewriter.rewrite(
 				input,
@@ -46,11 +46,11 @@ public class LibrarianOfferRewriteGameTest {
 					.filter(offer -> offer.getResult().is(Items.ENCHANTED_BOOK))
 					.findFirst()
 					.orElseThrow();
-			if (!"minecraft:efficiency".equals(VillagerTradeRebalanceGameTestHelper.bookEnchantId(book))) {
-				throw VillagerTradeRebalanceGameTestHelper.fail("Expected Efficiency lineage, was "
+			if (!"minecraft:silk_touch".equals(VillagerTradeRebalanceGameTestHelper.bookEnchantId(book))) {
+				throw VillagerTradeRebalanceGameTestHelper.fail("Expected Silk Touch lineage, was "
 						+ VillagerTradeRebalanceGameTestHelper.bookEnchantId(book));
 			}
-			int expectedCost = LibrarianBookPolicy.baseCost(config, "minecraft:efficiency", 1);
+			int expectedCost = LibrarianBookPolicy.baseCost(config, "minecraft:silk_touch", 1);
 			if (book.getItemCostA().count() != expectedCost) {
 				throw VillagerTradeRebalanceGameTestHelper.fail("Expected policy cost " + expectedCost
 						+ " but was " + book.getItemCostA().count());

@@ -18,19 +18,19 @@ class LineagePlannerTest {
 	@Test
 	void infersLineageFromMatchingBooks() {
 		var lineage = LineagePlanner.inferLineage(config, List.of(
-				new BookSpec(LibrarianEnchantments.EFFICIENCY, 1),
-				new BookSpec(LibrarianEnchantments.EFFICIENCY, 2)
+				new BookSpec("minecraft:smite", 1),
+				new BookSpec("minecraft:smite", 2)
 		));
-		assertEquals(LibrarianEnchantments.EFFICIENCY, lineage.orElseThrow());
+		assertEquals("minecraft:smite", lineage.orElseThrow());
 	}
 
 	@Test
 	void mixedBooksUseFirstAllowlistedEnchant() {
 		var lineage = LineagePlanner.inferLineage(config, List.of(
 				new BookSpec(LibrarianEnchantments.EFFICIENCY, 1),
-				new BookSpec(LibrarianEnchantments.UNBREAKING, 1)
+				new BookSpec("minecraft:smite", 1)
 		));
-		assertEquals(LibrarianEnchantments.EFFICIENCY, lineage.orElseThrow());
+		assertEquals("minecraft:smite", lineage.orElseThrow());
 	}
 
 	@Test
